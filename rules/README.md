@@ -2,7 +2,7 @@
 
 | # | Detection | ATT&CK | Data source | Status |
 |---|---|---|---|---|
-| 1 | Kerberoasting (RC4 service ticket requests) | T1558.003 | Security 4769 | planned |
+| 1 | Kerberoasting (RC4 service ticket requests) | T1558.003 | Security 4769 | drafted |
 | 2 | Pass-the-hash (NTLM network logon, key length 0) | T1550.002 | Security 4624 | planned |
 | 3 | Brute force / password spraying | T1110 | Security 4625 | planned |
 | 4 | User added to a privileged group | T1098 | Security 4728 / 4732 | planned |
