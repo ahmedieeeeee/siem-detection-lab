@@ -1,0 +1,26 @@
+title: Suspicious Process Access to LSASS
+id: 2d7f9b61-8e3a-4b15-9c02-7a4e1f6d3b58
+status: experimental
+description: Detects processes opening LSASS memory with access rights often used to steal credentials.
+author: Syed Ahmed Rizwan
+logsource:
+  product: windows
+  category: process_access
+detection:
+  selection:
+    TargetImage|endswith: '\lsass.exe'
+    GrantedAccess:
+      - '0x1010'
+      - '0x1410'
+      - '0x1438'
+      - '0x143a'
+      - '0x1fffff'
+  filter_defender:
+    SourceImage|endswith: '\MsMpEng.exe'
+  condition: selection and not filter_defender
+falsepositives:
+  - Security tools and some legitimate system software. Expect to build an allow-list.
+level: high
+tags:
+  - attack.credential_access
+  - attack.t1003.001
