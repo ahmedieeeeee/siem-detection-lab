@@ -44,3 +44,34 @@ Status: planned, drafted, tested, tuned.|
 ## References
 - MITRE ATT&CK: https://attack.mitre.org
 - Sigma rules: https://github.com/SigmaHQ/sigma
+
+## Results
+
+All 10 Sigma rules loaded cleanly in **Chainsaw** and were tested against **278 Windows EVTX artifacts** (`EVTX-ATTACK-SAMPLES`).
+
+| Metric | Value |
+|---|---|
+| Sigma rules drafted | 10 |
+| Rules validated with `sigma-cli` | 10 (0 syntax/condition errors) |
+| Rules fired on real EVTX logs | 7 / 10 |
+| Total detections | 36 |
+| Artifacts scanned | 278 `.evtx` files |
+
+### Detections by Rule
+
+| Hits | Rule | Status | Evidence |
+|---:|---|---|---|
+| 24 | Suspicious Process Access to LSASS | `tested` | `evidence/tp_lsass_malseclogon.json`, `evidence/fp_lsass_services.json` |
+| 3 | Scheduled Task Created | `tested` | `evidence/chainsaw_summary.txt` |
+| 3 | Possible DCSync - Directory Replication by a Non-Domain-Controller | `tested` | `evidence/chainsaw_summary.txt` |
+| 2 | User Added to a Privileged Group | `tested` | `evidence/chainsaw_summary.txt` |
+| 2 | New User Account Created | `tested` | `evidence/chainsaw_summary.txt` |
+| 1 | Suspicious Encoded PowerShell Command | `tested` | `evidence/chainsaw_summary.txt` |
+| 1 | Possible Brute Force - Failed Logons | `tested` | `evidence/chainsaw_summary.txt` |
+| 0 | Kerberoasting (RC4) | `drafted` | 0 hits in current dataset |
+| 0 | Pass-the-Hash (NTLM) | `drafted` | 0 hits in current dataset |
+| 0 | Event Log Cleared (1102) | `drafted` | 0 hits in current dataset |
+
+### Key Tuning Takeaway (LSASS)
+- **True positive:** `Z:\bouss\Downloads\MalSeclogon-master\x64\Debug\MalSeclogon.exe` accessing `lsass.exe` (`GrantedAccess: 0x1410`).
+- **False positive / noise:** `C:\Windows\system32\services.exe` accessing `lsass.exe` (`GrantedAccess: 0x1fffff`). Documented as normal Windows SCM activity rather than blanket-excluded, to avoid creating a blind spot for process spoofing.
