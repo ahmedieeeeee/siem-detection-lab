@@ -1,0 +1,11 @@
+{
+  "rule": "Suspicious Process Access to LSASS",
+  "timestamp": "2021-12-07T17:33:01.680326200+00:00",
+  "computer": "MSEDGEWIN10",
+  "EventID": 10,
+  "SourceImage": "Z:\\bouss\\Downloads\\MalSeclogon-master\\x64\\Debug\\MalSeclogon.exe",
+  "TargetImage": "C:\\Windows\\system32\\lsass.exe",
+  "GrantedAccess": "0x1410",
+  "SourceUser": "MSEDGEWIN10\\IEUser",
+  "verdict": "True Positive - Credential access tool running from Downloads accessing LSASS"
+}

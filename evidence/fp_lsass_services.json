@@ -1,0 +1,10 @@
+{
+  "rule": "Suspicious Process Access to LSASS",
+  "timestamp": "2021-04-22T22:09:26.163884500+00:00",
+  "computer": "MSEDGEWIN10",
+  "EventID": 10,
+  "SourceImage": "C:\\Windows\\system32\\services.exe",
+  "TargetImage": "C:\\Windows\\system32\\lsass.exe",
+  "GrantedAccess": "0x1fffff",
+  "verdict": "False Positive / Noise - Normal Windows SCM background activity; tune carefully without blind-spotting spoofing"
+}
