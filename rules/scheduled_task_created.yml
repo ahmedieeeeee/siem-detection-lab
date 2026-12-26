@@ -1,0 +1,18 @@
+title: Scheduled Task Created
+id: 0a5d3f86-7c1e-4e92-9b48-6d2c8a1e5f37
+status: experimental
+description: Detects creation of a scheduled task, which attackers use to run their code again after a reboot.
+author: Syed Ahmed Rizwan
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4698
+  condition: selection
+falsepositives:
+  - Software installers and updaters create tasks often. Tune with known task names.
+level: low
+tags:
+  - attack.persistence
+  - attack.t1053.005
