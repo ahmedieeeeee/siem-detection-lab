@@ -1,0 +1,25 @@
+title: Possible DCSync - Directory Replication by a Non-Domain-Controller
+id: 6b3e8a52-9d1c-4f07-b2a6-3c5d0e7f1a89
+status: experimental
+description: Detects directory replication rights being used, which attackers abuse to copy password hashes from a domain controller.
+author: Syed Ahmed Rizwan
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4662
+    AccessMask: '0x100'
+    Properties|contains:
+      - '1131f6aa-9c07-11d1-f79f-00c04fc2dcd2'
+      - '1131f6ad-9c07-11d1-f79f-00c04fc2dcd2'
+      - '89e95b76-444d-4c62-991a-0facbeda640c'
+  filter_machine_accounts:
+    SubjectUserName|endswith: '$'
+  condition: selection and not filter_machine_accounts
+falsepositives:
+  - Directory sync tools such as Azure AD Connect using a service account
+level: high
+tags:
+  - attack.credential_access
+  - attack.t1003.006
