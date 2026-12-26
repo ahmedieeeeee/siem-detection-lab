@@ -1,0 +1,18 @@
+title: Security Event Log Cleared
+id: 1e9c4d73-5a2b-4b68-8f10-9d6a2c7e3b45
+status: experimental
+description: Detects clearing of the Windows Security log, a common way attackers hide their tracks.
+author: Syed Ahmed Rizwan
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 1102
+  condition: selection
+falsepositives:
+  - Rare planned maintenance by administrators
+level: high
+tags:
+  - attack.defense_evasion
+  - attack.t1070.001
