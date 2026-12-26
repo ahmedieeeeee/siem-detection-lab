@@ -1,0 +1,7 @@
+ 24  Suspicious Process Access to LSASS
+  3  Scheduled Task Created
+  3  Possible DCSync - Directory Replication by a Non-Domain-Controller
+  2  User Added to a Privileged Group
+  2  New User Account Created
+  1  Suspicious Encoded PowerShell Command
+  1  Possible Brute Force - Failed Logons
